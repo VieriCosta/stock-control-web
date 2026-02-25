@@ -1,73 +1,121 @@
-# React + TypeScript + Vite
+# StockControl Web
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Frontend application for the StockControl system.
 
-Currently, two official plugins are available:
+This project provides a user interface to manage products, raw materials, associations, and to calculate a production plan based on available stock.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+---
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React
+- TypeScript
+- Vite
+- CSS (custom styling)
+- Fetch API
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### Dashboard
+- Overview of system data
+- Quick access to key sections
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### Products
+- Create and list products
+- View product details
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### Raw Materials
+- Create and manage raw materials
+- Track stock quantities
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+### Associations
+- Associate raw materials to products
+- Define required quantity per product
+- View available stock per material
+- Calculate max production per material
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### Production Plan
+- Calculate production possibilities based on stock
+- Display:
+  - Product name
+  - Quantity possible
+  - Unit price
+  - Total value
+- Show total estimated revenue
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+---
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## How Production Plan Works
+
+The frontend consumes the backend endpoint:
+
+
+GET /production-plan
+
+
+Backend returns:
+
+{
+  "items": [
+    {
+      "productId": 1,
+      "productName": "Table",
+      "quantity": 10,
+      "unitPrice": 350,
+      "totalValue": 3500
+    }
+  ],
+  "totalRevenue": 3500
+}
+
+The frontend renders this data dynamically and calculates totals.
+
+--- 
+
+### Installation
+
+Clone the repository:
+
+git clone https://github.com/YOUR_USERNAME/stockcontrol-web.git
+
+Navigate to the project folder:
+
+cd stockcontrol-web
+
+Install dependencies:
+
+npm install
+
+Run development server:
+
+npm run dev
+
+Application will run at:
+
+http://localhost:5173
+Backend Requirement
+
+This frontend requires the backend API running at:
+
+http://localhost:8080
+
+Backend repository:
+stockcontrol-api
+
+Project Structure
+src/
+ ├── pages/
+ │    ├── Dashboard.tsx
+ │    ├── Products.tsx
+ │    ├── RawMaterials.tsx
+ │    ├── Associations.tsx
+ │    └── ProductionPlan.tsx
+ ├── components/
+ ├── services/
+ └── styles/
+
+---
+
+### Author
+
+Vieri Costa de Oliveira

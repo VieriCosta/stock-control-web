@@ -29,9 +29,21 @@ export default function RawMaterials() {
   }, []);
 
   const handleCreate = async () => {
+    if (!form.code || !form.name) {
+      toast.error("Please fill all fields");
+      return;
+    }
+
     try {
       await createRawMaterial(form);
       toast.success("Material created");
+
+      setForm({
+        code: "",
+        name: "",
+        stockQuantity: 0,
+      });
+
       setShowModal(false);
       fetchData();
     } catch {
@@ -40,8 +52,13 @@ export default function RawMaterials() {
   };
 
   const handleDelete = async (id: number) => {
-    await deleteRawMaterial(id);
-    fetchData();
+    try {
+      await deleteRawMaterial(id);
+      toast.success("Material deleted");
+      fetchData();
+    } catch {
+      toast.error("Error deleting material");
+    }
   };
 
   return (
@@ -94,19 +111,24 @@ export default function RawMaterials() {
 
             <input
               placeholder="Code"
+              value={form.code}
               onChange={(e) =>
                 setForm({ ...form, code: e.target.value })
               }
             />
+
             <input
               placeholder="Name"
+              value={form.name}
               onChange={(e) =>
                 setForm({ ...form, name: e.target.value })
               }
             />
+
             <input
               type="number"
               placeholder="Stock"
+              value={form.stockQuantity}
               onChange={(e) =>
                 setForm({
                   ...form,
@@ -116,10 +138,19 @@ export default function RawMaterials() {
             />
 
             <div className="modal-actions">
-              <button onClick={() => setShowModal(false)}>
+              <button
+                type="button"
+                className="secondary-btn"
+                onClick={() => setShowModal(false)}
+              >
                 Cancel
               </button>
-              <button className="primary-btn" onClick={handleCreate}>
+
+              <button
+                type="button"
+                className="primary-btn"
+                onClick={handleCreate}
+              >
                 Create
               </button>
             </div>

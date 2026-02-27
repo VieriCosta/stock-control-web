@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # StockControl Web
 
 Frontend application for the StockControl system.
@@ -7,10 +8,22 @@ This project provides a user interface to manage products, raw materials, associ
 ---
 
 ## Tech Stack
+=======
+#  StockControl Web
+
+Frontend application for the StockControl system.
+
+Provides a user interface to manage products, raw materials, associations, and production planning.
+
+---
+
+##  Tech Stack
+>>>>>>> 3657126 (docs: improve README and finalize frontend project)
 
 - React
 - TypeScript
 - Vite
+<<<<<<< HEAD
 - CSS (custom styling)
 - Fetch API
 
@@ -119,3 +132,102 @@ src/
 ### Author
 
 Vieri Costa de Oliveira
+=======
+- CSS
+- Cypress (E2E Testing)
+
+---
+
+##  Features
+
+###  Products
+- Create
+- List
+- Delete
+
+###  Raw Materials
+- Create
+- List
+- Delete
+- Stock tracking
+
+###  Associations
+- Link raw materials to products
+- Define required quantities
+- Display available stock
+
+###  Production Plan
+- Load production simulation
+- Display quantity per product
+- Display total revenue
+
+---
+
+##  E2E Testing (Cypress)
+
+To run Cypress:
+
+```bash
+npx cypress open
+```
+
+---
+
+##  Running the Project
+
+Clone repository:
+
+```bash
+git clone https://github.com/YOUR_USERNAME/stockcontrol-web.git
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Run development server:
+
+```bash
+npm run dev
+```
+
+App runs at:
+
+```
+http://localhost:5173
+```
+
+---
+
+## 🔌 Backend Requirement
+
+Backend must be running at:
+
+```
+http://localhost:8080
+```
+
+---
+
+##  Project Structure
+
+```
+src/
+ ├── pages/
+ ├── services/
+ ├── components/
+ └── styles/
+```
+
+---
+
+##  Author
+
+Vieri Costa de Oliveira
+
+---
+
+Developed as part of a technical challenge.
+>>>>>>> 3657126 (docs: improve README and finalize frontend project)
